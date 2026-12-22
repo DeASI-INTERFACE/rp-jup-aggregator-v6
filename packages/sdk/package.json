@@ -8,6 +8,8 @@
     "test": "jest --passWithNoTests"
   },
   "dependencies": {
+    "@coral-xyz/anchor": "^0.30.1",
+    "@solana/spl-token": "^0.4.0",
     "@solana/web3.js": "^1.91.0",
     "cross-fetch": "^4.0.0",
     "bs58": "^5.0.0"

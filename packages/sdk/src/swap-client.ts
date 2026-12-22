@@ -21,7 +21,7 @@ import {
   TransactionInstruction,
   sendAndConfirmTransaction,
   Keypair,
-  SimulatedTransactionResponse,
+  VersionedTransaction,
 } from "@solana/web3.js";
 import * as anchor from "@coral-xyz/anchor";
 import { TOKEN_PROGRAM_ID, getAssociatedTokenAddress } from "@solana/spl-token";
@@ -92,7 +92,9 @@ export async function simulateSwapTransaction(
   connection: Connection,
   transaction: Transaction
 ): Promise<SimulationResult> {
-  const simResponse = await connection.simulateTransaction(transaction, {
+  // web3.js accepts a simulation config only for versioned transactions
+  const versioned = new VersionedTransaction(transaction.compileMessage());
+  const simResponse = await connection.simulateTransaction(versioned, {
     commitment: "confirmed",
     replaceRecentBlockhash: true,
   });
@@ -170,7 +172,7 @@ export async function buildAndSimulateSwap(
   // 6. Build transaction with server-controlled feePayer + blockhash
   const transaction = new Transaction({
     feePayer:              feePayer,
-    recentBlockhash:       blockhash,
+    blockhash,
     lastValidBlockHeight,
   }).add(ix);
 

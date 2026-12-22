@@ -101,7 +101,12 @@ export async function verifyUsdcTransfer(
 
     const { type, info } = ix.parsed as {
       type: string;
-      info: Record<string, string>;
+      info: {
+        destination?: string;
+        amount?: string;
+        mint?: string;
+        tokenAmount?: { amount: string };
+      };
     };
 
     // Accept both 'transfer' (ATA-to-ATA) and 'transferChecked' (safer, includes mint check)

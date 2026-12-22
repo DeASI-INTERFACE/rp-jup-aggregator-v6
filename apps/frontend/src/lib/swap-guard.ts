@@ -16,7 +16,7 @@ import {
   Transaction,
   PublicKey,
 } from "@solana/web3.js";
-import { simulateSwapTransaction, DUST_THRESHOLD } from "../../../packages/sdk/src/swap-client";
+import { simulateSwapTransaction, DUST_THRESHOLD } from "@rp/sdk/dist/swap-client";
 
 export interface GuardedSwapOptions {
   connection:          Connection;
