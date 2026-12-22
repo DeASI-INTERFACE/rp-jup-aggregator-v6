@@ -12,7 +12,6 @@ updates:
       - "De-ASI-INTERFACE"
     labels:
       - "dependencies"
-      - "security"
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
@@ -28,4 +27,3 @@ updates:
       - "De-ASI-INTERFACE"
     labels:
       - "dependencies"
-      - "github-actions"
