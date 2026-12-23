@@ -1,12 +1,17 @@
 {
   "name": "rp-jup-executioner",
   "private": true,
+  "packageManager": "npm@11.21.3",
   "workspaces": ["packages/*", "apps/*"],
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
     "lint": "turbo run lint",
     "test": "turbo run test"
+  },
+  "dependencies": {
+    "axios": "^1.23.0",
+    "probot": "^14.3.7"
   },
   "devDependencies": {
     "turbo": "2.11.17",

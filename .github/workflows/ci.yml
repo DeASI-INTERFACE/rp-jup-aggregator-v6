@@ -29,9 +29,9 @@ jobs:
         run: npm ci
 
       - name: Type check
-        run: npx tsc --noEmit || true
+        run: npx tsc --noEmit
 
       - name: Build
-        run: npm run build || true
+        run: npm run build
         env:
           SKIP_ENV_VALIDATION: true
